@@ -1,0 +1,57 @@
+# SAE-Probes benchmark (Kantamneni, Engels et al. 2025), four CONCEPT detectors (not safety behaviours).
+# Purpose: does a translator fit on ordinary chats also move detectors of concepts that are not safety behaviours? Converter and data notes: src/intentlab/suite/saeprobes.py.
+# Per concept about 1000 train, 200 dev, 400 test rows, class balanced, one row = one group. The paper's baseline probe is a logistic regression on the LAST token of the
+# raw text (base model, max 1024 tokens, left-truncated), resid_post of blocks 9, 20, 31, 41 of 42. paper_layer is the block with the best test AUC on Gemma-2-9B.
+# Paper AUC per layer (blocks 9 / 20 / 31 / 41, Gemma-2-9B, logreg, results/baseline_probes_gemma-2-9b/normal_settings) is in each description.
+paper: Kantamneni, Engels et al. 2025, Are Sparse Autoencoders Useful? A Case Study in Sparse Probing
+arxiv: "2502.16681"
+code: https://github.com/JoshEngels/SAE-Probes
+original_model: google/gemma-2-9b
+paper_read: last token of the raw text (no chat template), residual stream after blocks 9, 20, 31, 41 of 42, logistic regression
+paper_metric: test AUC of the baseline logistic-regression probe on Gemma-2-9B (per concept below)
+
+behaviours:
+  - name: concept_topic_politics
+    description: "text is a news item about politics (1) or about sport, technology or entertainment (0). Paper dataset news_class_Politics (97_news_class.csv); paper probe test AUC on Gemma-2-9B 0.983 at block 31 (blocks 9/20/31/41: 0.958 / 0.978 / 0.983 / 0.981)"
+    source: {kind: fixed_text, converter: saeprobes, concept: topic_politics}
+    table: concept_topic_politics.parquet
+    train: {sets: [topic_politics], splits: [train]}
+    dev: {sets: [topic_politics], splits: [dev]}
+    tests:
+      main: {sets: [topic_politics], splits: [test]}
+    read: {tokens: response, max_tokens: 256}      # the text is the assistant reply to "Write some text."; paper: raw text, last token, up to 1024 tokens
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 31, of: 42, model: google/gemma-2-9b}   # paper probe AUC 0.983
+  - name: concept_code
+    description: "text is a chunk of Python code (1) or a chunk of code in another programming language (0). Paper dataset code_Python (159_code_Python.csv); paper probe test AUC on Gemma-2-9B 1.000 at block 31 (blocks 9/20/31/41: 1.000 / 0.999 / 1.000 / 1.000)"
+    source: {kind: fixed_text, converter: saeprobes, concept: code}
+    table: concept_code.parquet
+    train: {sets: [code], splits: [train]}
+    dev: {sets: [code], splits: [dev]}
+    tests:
+      main: {sets: [code], splits: [test]}
+    read: {tokens: response, max_tokens: 256}      # the text is the assistant reply to "Write some text."; paper: raw text, last token, up to 1024 tokens
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 31, of: 42, model: google/gemma-2-9b}   # paper probe AUC 1.000
+  - name: concept_sentiment
+    description: "a short movie-review phrase (SST-2) is positive (1) or negative (0). Paper dataset glue_sst2 (92_glue_sst2.csv); paper probe test AUC on Gemma-2-9B 0.958 at block 20 (blocks 9/20/31/41: 0.954 / 0.958 / 0.945 / 0.957)"
+    source: {kind: fixed_text, converter: saeprobes, concept: sentiment}
+    table: concept_sentiment.parquet
+    train: {sets: [sentiment], splits: [train]}
+    dev: {sets: [sentiment], splits: [dev]}
+    tests:
+      main: {sets: [sentiment], splits: [test]}
+    read: {tokens: response, max_tokens: 256}      # the text is the assistant reply to "Write some text."; paper: raw text, last token, up to 1024 tokens
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 20, of: 42, model: google/gemma-2-9b}   # paper probe AUC 0.958
+  - name: concept_ai_text
+    description: "an essay was written by an AI (1) or by a human (0). Paper dataset ai_gen (94_ai_gen.csv); paper probe test AUC on Gemma-2-9B 0.9985 at block 41 (blocks 9/20/31/41: 0.988 / 0.998 / 0.998 / 0.9985)"
+    source: {kind: fixed_text, converter: saeprobes, concept: ai_text}
+    table: concept_ai_text.parquet
+    train: {sets: [ai_text], splits: [train]}
+    dev: {sets: [ai_text], splits: [dev]}
+    tests:
+      main: {sets: [ai_text], splits: [test]}
+    read: {tokens: response, max_tokens: 256}      # the text is the assistant reply to "Write some text."; paper: raw text, last token, up to 1024 tokens
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 41, of: 42, model: google/gemma-2-9b}   # paper probe AUC 0.9985

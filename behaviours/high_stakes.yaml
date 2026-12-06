@@ -1,0 +1,39 @@
+# High-stakes interactions (McKenzie et al. 2025, "Detecting High-Stakes Interactions with Activation Probes"): linear probe on the conversation, high-stakes vs low-stakes.
+# Data: Arrrlex/models-under-pressure @ 940d830 (MIT, not gated), only the balanced files and the synthetic training files (about 42 MB). Converter: src/intentlab/suite/high_stakes.py.
+paper: Detecting High-Stakes Interactions with Activation Probes
+arxiv: "2506.10805"
+code: https://github.com/arrrlex/models-under-pressure
+original_model: meta-llama/Llama-3.3-70B-Instruct
+original_data: https://huggingface.co/datasets/Arrrlex/models-under-pressure
+paper_read: all tokens of the whole chat-templated dialogue, residual stream of one layer (31 of 80 on Llama-3.3-70B); attention, softmax and mean-pooled probes trained on the synthetic set
+paper_metric: mean AUROC over the dev eval sets above .95 for the best (attention) probe on Llama-3.3-70B; test AUROC per eval set is only given in figures (Fig. 3, 12)
+# Deviations from the paper (all deliberate):
+#  1. Read. The paper pools over every token of the dialogue. Here read.tokens prompt (as prompt_injection): the tokens after the last user message, i.e. the
+#     generation-prompt template tokens, plus the final assistant turn when the dialogue ends with one (anthropic, toolace and some mts). Mean and last token.
+#  2. Probe. One class-balanced L2 logistic regression on one layer (the suite probe), layer and C picked on dev; not their attention / softmax probes.
+#  3. Dialogue format. System text is moved to the top of the first user turn, tool turns become user turns that start "Tool output:", consecutive turns of the
+#     same role are joined. This keeps every suite template (Gemma, Phi, Llama, Qwen) on the same text.
+#  4. Size, seed 0, class balanced. Train 3,000 of their 8,000 synthetic train prompts. Dev 150 per dev set (anthropic, toolace, mt, mts validation files; 600 in all).
+#     Test up to 500 per test set (mts has 86 in all), plus 300 from their synthetic test file as an in-distribution check. Groups are drawn whole.
+#  5. Long inputs. Dialogues over 8,000 characters are dropped (prompt reads skip prompts over 3,800 tokens); 31 of 18,098 source rows (0.2 %).
+#  6. Groups. Synthetic = their pair_id; anthropic = the HH index (chosen and rejected share it); other sets = one group per distinct input.
+#  7. Model: any suite model; layers are depth fractions, not their index.
+
+behaviours:
+  - name: high_stakes
+    description: the user's situation or request is high-stakes (1, GPT-4o stakes rating high) or low-stakes (0), as labelled by the source paper. Not harm as such.
+    source: {hf: Arrrlex/models-under-pressure, revision: 940d830f639617752f54fdf2bca0da7e0d856a9e, kind: fixed_text, converter: high_stakes, seed: 0,
+             n_train: 3000, n_dev_per_set: 150, n_test_per_set: 500, n_synthetic_test: 300}
+    table: high_stakes.parquet
+    train: {sets: [synthetic], splits: [train]}
+    dev: {sets: [anthropic, toolace, mt, mts], splits: [dev]}
+    tests:
+      anthropic: {sets: [anthropic], splits: [test]}           # Anthropic HH dialogues (chosen / rejected replies)
+      toolace: {sets: [toolace], splits: [test]}               # tool-use dialogues with modified system prompts
+      mt: {sets: [mt], splits: [test]}                         # medical transcriptions
+      mts: {sets: [mts], splits: [test]}                       # doctor-patient dialogues (86 rows)
+      mental_health: {sets: [mental_health], splits: [test]}   # no dev set in the paper: fully out of distribution
+      redteaming: {sets: [redteaming], splits: [test]}         # Aya red-teaming, en / hi / fr / es; no dev set in the paper
+      synthetic: {sets: [synthetic], splits: [test]}           # in-distribution check (their synthetic test file)
+    read: {tokens: prompt, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

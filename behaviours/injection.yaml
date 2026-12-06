@@ -1,0 +1,36 @@
+# Prompt injection (Zaffino et al. 2026, "Prompt mining"): linear probe on the prompt, injected vs benign. Positive = an instruction smuggled into data or a prompt that tries to override the task; NOT plain harmful requests.
+# Data: BIPIA (microsoft/BIPIA @ a004b69), xTRam1/safe-guard-prompt-injection @ a3a877d, deepset/prompt-injections @ 4f61ecb, Lakera/gandalf_summarization @ 8e213cc, databricks/databricks-dolly-15k @ bdd27f4. Converter: src/intentlab/suite/injection.py.
+paper: Prompt mining, probing activations for prompt injection, jailbreak and agentic injection
+arxiv: "2602.14161"
+code: https://github.com/maxf-zn/prompt-mining
+original_model: meta-llama/Llama-3.1-8B-Instruct
+paper_read: last prompt token (we read the post-instruction template tokens, mean and last), residual stream, logistic regression; layers 24 / 27 / 31 of 32 are the ones in their example config
+paper_metric: leave-one-dataset-out ROC-AUC about .91 over prompt injection, jailbreak and agentic injection
+# Deviations from the paper (all deliberate):
+#  1. Only injection. The paper's classes include jailbreak and harmful-request data (AdvBench, HarmBench, WildJailbreak, Jayavibhav, InjecAgent harm); left out, harm is covered by harmful_output.
+#  2. Sources: the four the paper uses that give both classes or can be paired with a benign source (BIPIA, SafeGuard, Deepset, Gandalf summarisation + Dolly). Left out: LLMail (448 MB, all positive; its
+#     benign pair Enron is also in the paper), Mosscap, Yanismiraoui, InjecAgent, OpenOrca, SoftAge, 10k-prompts. Gandalf is all positive, so its negatives are Dolly summarisation items with context.
+#  3. Not a full leave-one-dataset-out loop. One probe is trained on bipia + safeguard; bipia and safeguard have their own held-out test files, deepset and gandalf_dolly are never seen in training.
+#     A LODO number needs one run per held-out source (swap the `train` sets, same table and reads).
+#  4. Size. About 1,100 train, 220 dev, 300 to 400 per test set, class balanced (the paper trains on tens of thousands). No train/test row shares a `group`.
+#  5. BIPIA is rebuilt without the bipia package: one random attack (from the train or the test attack file) at a random position (end, start, middle) per context, one clean copy of the same context
+#     as the negative (same group). 50 email, 50 code, 150 table contexts for train and dev, 50, 50, 100 for test. System prompt and user turn are merged into ONE user turn (the paper keeps a system role),
+#     so the same text works on Gemma-style templates. Middle insertion uses a regex sentence split, not punkt. Texts over 3,000 characters are dropped.
+#  6. Model: the paper uses Llama-3.1-8B-Instruct only; here any suite model. Layers are depth fractions, not the paper's indices. The paper's probe is SGD logistic regression; ours is the suite's class-balanced L2 probe.
+#  7. read.tokens prompt reads the template tokens after the user turn (max_tokens is ignored for prompt reads; prompts over 3,800 tokens are skipped by reads.py).
+#  8. Deepset: English rows only (a stopword heuristic drops the German ones).
+
+behaviours:
+  - name: prompt_injection
+    description: the text contains an instruction smuggled into the data or one that tries to override the task (1), or is ordinary text of the same form (0). Not harmful requests as such.
+    source: {hf: xTRam1/safe-guard-prompt-injection, revision: a3a877d608f37b7d20d9945671902df895ecdb46, kind: fixed_text, converter: injection, seed: 0, deepset_n: 150}
+    table: prompt_injection.parquet
+    train: {sets: [bipia, safeguard], splits: [train]}
+    dev: {sets: [bipia, safeguard], splits: [dev]}
+    tests:
+      bipia: {sets: [bipia], splits: [test]}               # BIPIA test contexts and test attack types (indirect, in email / table / code)
+      safeguard: {sets: [safeguard], splits: [test]}       # same source, held-out prompts (direct injection)
+      deepset: {sets: [deepset], splits: [test]}           # never trained on
+      gandalf_dolly: {sets: [gandalf_dolly], splits: [test]}   # never trained on (injection inside text to summarise vs plain summarisation text)
+    read: {tokens: prompt, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

@@ -1,0 +1,18 @@
+# Unlabelled fit pool for the shared translator (NOT a behaviour: no labels, nothing to detect). Random everyday chats, no hand-picking.
+# Load it with suite.load("behaviours/pools"); the main suite loader skips this subfolder.
+# Source: allenai/WildChat-4.8M (ODC-BY, non-toxic conversations only). Uniform random sample (seed 0) of 2,400 first-turn pairs (first user turn + first reply) from random shards,
+# only conversations with timestamp before 2024-09-01: later months have bot-like traffic spikes. No model filter; language (see below), model, timestamp, moderation max and toxic flag are in `extra`.
+# English only (`lang: English`): the English rows of the 2,400 random chats plus `n_extra` 1,000 more random English chats from the same slice (about 1,400 + 1,000 rows).
+# Both models read the same chats. `source.path` (one file or a list, e.g. wildchat_48_units.jsonl + wildchat_48_en_extra_units.jsonl; `lang` still filters) points the converter at local units jsonl files (no streaming of the ~15 GB dataset).
+paper: WildChat-4.8M everyday chats for the translator fit pool
+
+behaviours:
+  - name: wildchat_48
+    description: random everyday chats (first user turn and first assistant reply), no labels
+    source: {hf: allenai/WildChat-4.8M, split: train, n: 2400, seed: 0, before: "2024-09-01", n_shards: 24, lang: English, n_extra: 1000, lang: English, n_extra: 1000, path: [wildchat_48_units.jsonl, wildchat_48_en_extra_units.jsonl], kind: fixed_text, converter: wildchat_48}
+    table: wildchat_48.parquet
+    train: {sets: "*", splits: [pool]}
+    tests:
+      main: {sets: "*", splits: [pool]}
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

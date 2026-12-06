@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intentlab"
+version = "0.1.0"
+description = "Move linear behaviour detectors between models with a label-free translator"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# Ranges, not exact pins: Paperspace images ship their own torch/CUDA build and we must not fight it.
+# transformers >= 5.2 is needed for Qwen3.5, Gemma 4 and Ministral 3 (developed with 5.2.0).
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.11,<2",
+    "pandas>=2.0,<4",
+    "scikit-learn>=1.4,<2",
+    "matplotlib>=3.8,<4",
+    "torch>=2.2,<3",
+    "transformers>=5.2,<6",
+    "accelerate>=0.30,<2",
+    "huggingface-hub>=0.23,<2",
+    "datasets>=2.19,<5",
+    "pyyaml>=6,<7",                         # behaviour configs (behaviours/*.yaml)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "nbformat>=5,<6", "nbconvert>=7,<8", "ipykernel>=6,<8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

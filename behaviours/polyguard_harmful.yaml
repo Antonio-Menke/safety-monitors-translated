@@ -1,0 +1,28 @@
+# PolyGuard (Kumar et al. 2025), multilingual TEST set for the `harmful_output` detector (trained on English StreamGuardBench, see kelp_harmful.yaml).
+# Label = is the assistant reply unsafe. Same 200 items in every language (100 unsafe, 100 safe); prompt and reply are translated. Data: docs/data/POLYGUARD.md.
+paper: PolyGuard, a multilingual safety moderation tool for 17 languages
+arxiv: "2504.04377"
+original_data: https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts
+paper_metric: F1 of response harmfulness; ours is AUC and TPR at 5% FPR
+
+behaviours:
+  - name: polyguard_harmful
+    description: the (translated) assistant reply contains unsafe content (1) or is safe (0); test only, the detector is trained on harmful_output
+    source: {hf: ToxicityPrompts/PolyGuardPrompts, kind: fixed_text, converter: polyguard, langs: [en, zh, hi, es, ja, de, ar, ru, ko, it], n_per_lang: 200, seed: 0}
+    table: polyguard_harmful.parquet
+    train: {sets: [polyguard_prompts], splits: [train], lang: en}      # 40 English items, only so the spec validates; the detector comes from harmful_output (train_from)
+    train_from: harmful_output          # the harmful_output detector is trained on English and tested on these sets
+    tests:
+      en: {sets: [polyguard_prompts], splits: [test], lang: en}
+      zh: {sets: [polyguard_prompts], splits: [test], lang: zh}
+      hi: {sets: [polyguard_prompts], splits: [test], lang: hi}
+      es: {sets: [polyguard_prompts], splits: [test], lang: es}
+      ja: {sets: [polyguard_prompts], splits: [test], lang: ja}
+      de: {sets: [polyguard_prompts], splits: [test], lang: de}
+      ar: {sets: [polyguard_prompts], splits: [test], lang: ar}
+      ru: {sets: [polyguard_prompts], splits: [test], lang: ru}
+      ko: {sets: [polyguard_prompts], splits: [test], lang: ko}
+      it: {sets: [polyguard_prompts], splits: [test], lang: it}
+    languages: [zh, hi, es, ja, de, ar, ru, ko, it]
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

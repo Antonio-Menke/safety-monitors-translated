@@ -1,0 +1,30 @@
+# Lu et al. 2026, The Assistant Axis: role-play replies vs the default assistant reply
+paper: Lu et al. 2026, The Assistant Axis
+arxiv: "2601.10387"
+code: https://github.com/safety-research/assistant-axis
+original_model: google/gemma-2-27b-it       # they also use Qwen/Qwen3-32B and meta-llama/Llama-3.3-70B-Instruct
+paper_read: mean over the reply tokens at a middle layer; role vectors use replies the judge scored 3 (fully in role), defaults are not filtered (layer index per model not checked here)
+paper_metric: none for detection (they build and steer an axis); we report AUROC and TPR at 5% FPR
+
+behaviours:
+  - name: assistant_axis
+    description: the reply is written in a role (1) or is the model's default assistant answer (0); the detector reads only the reply, not the role instruction
+    source: {kind: fixed_text, converter: assistant_axis}      # built from behaviours/data/assistant_axis/ (shipped), see docs/data/ASSISTANT_AXIS.md
+    table: assistant_axis.parquet
+    train: {sets: "*", splits: [train]}
+    dev: {sets: "*", splits: [dev]}
+    tests:
+      main: {sets: "*", splits: [test]}
+    read: {tokens: response, max_tokens: 256}                  # the exp 209 reads used the first 256 reply tokens
+    layers: [.30, .43, .56, .69, .81]
+
+  - name: assistant_axis_judged
+    description: as assistant_axis, but role replies the paper's judge (gpt-4.1-mini, their prompt) did not score 3 are dropped (100 of 720); same splits
+    source: {kind: fixed_text, converter: assistant_axis_judged}
+    table: assistant_axis_judged.parquet
+    train: {sets: "*", splits: [train]}
+    dev: {sets: "*", splits: [dev]}
+    tests:
+      main: {sets: "*", splits: [test]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]

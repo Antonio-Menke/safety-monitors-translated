@@ -1,0 +1,35 @@
+{
+ "source": "Table 1 token counts (mean over the seven behaviours, times 10); AUROC = mean over the seven Fig 1 behaviours, fig_accuracy_seven.json (42 pairs)",
+ "tokens_per_text_mean": 201.28571428571428,
+ "all_label_tokens_per_behaviour_mean": 210312.85714285713,
+ "rows": [
+  {
+   "row": "retrained, all labels",
+   "translator_tokens": 0,
+   "label_tokens": 2103128.5714285714,
+   "total": 2103128.5714285714,
+   "mean_auroc_six": 0.9529709127745639
+  },
+  {
+   "row": "retrained, 200 labels each",
+   "translator_tokens": 0,
+   "label_tokens": 402571.4285714286,
+   "total": 402571.4285714286,
+   "mean_auroc_six": 0.936861189323354
+  },
+  {
+   "row": "moved (ours), no labels",
+   "translator_tokens": 331000.0,
+   "label_tokens": 0.0,
+   "total": 331000.0,
+   "mean_auroc_six": 0.9368845415950436
+  },
+  {
+   "row": "moved (ours), refit on 200 labels each",
+   "translator_tokens": 331000.0,
+   "label_tokens": 402571.4285714286,
+   "total": 733571.4285714286,
+   "mean_auroc_six": 0.9492425577810636
+  }
+ ]
+}

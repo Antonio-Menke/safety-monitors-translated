@@ -1,0 +1,46 @@
+# environments and build files
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# run outputs and caches (never commit activations or data)
+out/
+out_synthetic/
+notebooks/out/
+data/*.jsonl
+data/raw/
+*.parquet
+*.safetensors
+*.npz
+*.tar
+*.tar.gz
+*.jsonl
+*.npy
+*.pt
+
+# local tokens
+.secrets
+
+# notebook and script outputs: figures with their numbers, run logs
+figures/
+logs/
+
+# the shipped emotion story data (small, public text) is committed despite the rule above
+!behaviours/data/**/*.jsonl
+
+# reproduction caches (activations, harmful text) stay on the machine that made them
+reproduce/out/
+reproduce/saved/
+reproduce/modal_out/
+reproduce/paper_executed.ipynb
+
+# scratch
+Untitled*.ipynb
+hs_err_pid*
+!behaviours/data/saeprobes/*.parquet
+reproduce/work/
+reproduce/*_executed.ipynb
+# the paper's per-pair test scores (numbers only, no text or activations) are part of the repo
+!reproduce/results_paper/*.npz

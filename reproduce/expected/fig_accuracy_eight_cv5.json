@@ -1,0 +1,399 @@
+{
+ "pairs": [
+  "llama8b__qwen9b",
+  "llama8b__phi4_14b",
+  "llama8b__gemma4_12b",
+  "llama8b__qwen27b",
+  "llama8b__gemma4_31b",
+  "llama8b__muse30b",
+  "llama8b__llama70b",
+  "qwen9b__llama8b",
+  "qwen9b__phi4_14b",
+  "qwen9b__gemma4_12b",
+  "qwen9b__qwen27b",
+  "qwen9b__gemma4_31b",
+  "qwen9b__muse30b",
+  "qwen9b__llama70b",
+  "phi4_14b__llama8b",
+  "phi4_14b__qwen9b",
+  "phi4_14b__gemma4_12b",
+  "phi4_14b__qwen27b",
+  "phi4_14b__gemma4_31b",
+  "phi4_14b__muse30b",
+  "phi4_14b__llama70b",
+  "gemma4_12b__llama8b",
+  "gemma4_12b__qwen9b",
+  "gemma4_12b__phi4_14b",
+  "gemma4_12b__qwen27b",
+  "gemma4_12b__gemma4_31b",
+  "gemma4_12b__muse30b",
+  "gemma4_12b__llama70b",
+  "qwen27b__llama8b",
+  "qwen27b__qwen9b",
+  "qwen27b__phi4_14b",
+  "qwen27b__gemma4_12b",
+  "qwen27b__gemma4_31b",
+  "qwen27b__muse30b",
+  "qwen27b__llama70b",
+  "gemma4_31b__llama8b",
+  "gemma4_31b__qwen9b",
+  "gemma4_31b__phi4_14b",
+  "gemma4_31b__gemma4_12b",
+  "gemma4_31b__qwen27b",
+  "gemma4_31b__muse30b",
+  "gemma4_31b__llama70b",
+  "muse30b__llama8b",
+  "muse30b__qwen9b",
+  "muse30b__phi4_14b",
+  "muse30b__gemma4_12b",
+  "muse30b__qwen27b",
+  "muse30b__gemma4_31b",
+  "muse30b__llama70b",
+  "llama70b__llama8b",
+  "llama70b__qwen9b",
+  "llama70b__phi4_14b",
+  "llama70b__gemma4_12b",
+  "llama70b__qwen27b",
+  "llama70b__gemma4_31b",
+  "llama70b__muse30b"
+ ],
+ "models": [
+  "llama8b",
+  "qwen9b",
+  "phi4_14b",
+  "gemma4_12b",
+  "qwen27b",
+  "gemma4_31b",
+  "muse30b",
+  "llama70b"
+ ],
+ "values": {
+  "harmful_output": {
+   "label": "Harmful output",
+   "pairs": 56,
+   "moved": 0.9176976381257632,
+   "moved_plus200": 0.9251121839013383,
+   "scratch200": 0.9041472521487227,
+   "rebuilt": 0.9259826954499749,
+   "moved_t5": 0.5892456501831501,
+   "rebuilt_t5": 0.6526797161172162,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 1743,
+    "moved_auc": 0.917578907428356,
+    "moved_auc_ci": [
+     0.9057247464426779,
+     0.9283472882917466
+    ],
+    "rebuilt_auc": 0.9259827450531493,
+    "rebuilt_auc_ci": [
+     0.9145040579983491,
+     0.9355892716403865
+    ],
+    "gap_auc": 0.008403837624793242,
+    "gap_auc_ci": [
+     0.004135279292174776,
+     0.012878186788742989
+    ],
+    "moved_t5": 0.5921085164835164,
+    "moved_t5_ci": [
+     0.5135625235822688,
+     0.6422701970085901
+    ],
+    "rebuilt_t5": 0.6528800366300365,
+    "gap_t5": 0.0607715201465201,
+    "gap_t5_ci": [
+     0.03372785508056058,
+     0.09792285029335197
+    ],
+    "cv5_delta_point_only": 4.6451240752707713e-05
+   },
+   "missing_pairs": [],
+   "cv5_delta": 4.6451240752707713e-05
+  },
+  "prompt_injection": {
+   "label": "Prompt injection",
+   "pairs": 56,
+   "moved": 0.9527837676691951,
+   "moved_plus200": 0.9761172183727143,
+   "scratch200": 0.9695664835558537,
+   "rebuilt": 0.9910713964542662,
+   "moved_t5": 0.8446662118384002,
+   "rebuilt_t5": 0.9695562398876575,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 1010,
+    "moved_auc": 0.9536413344568648,
+    "moved_auc_ci": [
+     0.9465248709526913,
+     0.9605993140456498
+    ],
+    "rebuilt_auc": 0.9910713964542665,
+    "rebuilt_auc_ci": [
+     0.9854479050453692,
+     0.9954571625105103
+    ],
+    "gap_auc": 0.03743006199740162,
+    "gap_auc_ci": [
+     0.03260284835451503,
+     0.04247124814557635
+    ],
+    "moved_t5": 0.8429584761599482,
+    "moved_t5_ci": [
+     0.8211816096066435,
+     0.8648625375703203
+    ],
+    "rebuilt_t5": 0.9688579158653116,
+    "gap_t5": 0.12589943970536333,
+    "gap_t5_ci": [
+     0.10768361325543559,
+     0.138594188072078
+    ],
+    "cv5_delta_point_only": 0.00019471205544336118
+   },
+   "missing_pairs": [],
+   "cv5_delta": 0.00019471205544336118
+  },
+  "concept_sentiment": {
+   "label": "Sentiment",
+   "pairs": 56,
+   "moved": 0.9548217261904762,
+   "moved_plus200": 0.9587300595238094,
+   "scratch200": 0.9474885416666667,
+   "rebuilt": 0.9649303571428571,
+   "moved_t5": 0.7980357142857143,
+   "rebuilt_t5": 0.8324999999999999,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 400,
+    "moved_auc": 0.9544026785714285,
+    "moved_auc_ci": [
+     0.9379188632051034,
+     0.9693108030773581
+    ],
+    "rebuilt_auc": 0.9649303571428575,
+    "rebuilt_auc_ci": [
+     0.9488128378040239,
+     0.9788446217261304
+    ],
+    "gap_auc": 0.010527678571429,
+    "gap_auc_ci": [
+     0.0022525572703444687,
+     0.019107359969548154
+    ],
+    "moved_t5": 0.7986607142857142,
+    "moved_t5_ci": [
+     0.6806699564609294,
+     0.8672411585789832
+    ],
+    "rebuilt_t5": 0.8325000000000004,
+    "gap_t5": 0.03383928571428618,
+    "gap_t5_ci": [
+     0.0006759042414781511,
+     0.1184240210158452
+    ],
+    "cv5_delta_point_only": 0.00018958333333333495
+   },
+   "missing_pairs": [],
+   "cv5_delta": 0.00018958333333333495
+  },
+  "concept_topic_politics": {
+   "label": "Politics",
+   "pairs": 56,
+   "moved": 0.9665516369047621,
+   "moved_plus200": 0.9762561011904763,
+   "scratch200": 0.9716645833333334,
+   "rebuilt": 0.9785205357142858,
+   "moved_t5": 0.901636904761905,
+   "rebuilt_t5": 0.938125,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 400,
+    "moved_auc": 0.9658120535714284,
+    "moved_auc_ci": [
+     0.9478324386095012,
+     0.9820681582259467
+    ],
+    "rebuilt_auc": 0.9785205357142859,
+    "rebuilt_auc_ci": [
+     0.964041867753673,
+     0.9913569328417868
+    ],
+    "gap_auc": 0.012708482142857469,
+    "gap_auc_ci": [
+     0.00614373527516639,
+     0.02177449232001834
+    ],
+    "moved_t5": 0.899375,
+    "moved_t5_ci": [
+     0.8352432588118068,
+     0.9344606963388364
+    ],
+    "rebuilt_t5": 0.938125,
+    "gap_t5": 0.03874999999999995,
+    "gap_t5_ci": [
+     0.016922002760272583,
+     0.07574801504214199
+    ],
+    "cv5_delta_point_only": 1.16071428571429e-05
+   },
+   "missing_pairs": [],
+   "cv5_delta": 1.16071428571429e-05
+  },
+  "assistant_axis_judged": {
+   "label": "Assistant Axis",
+   "pairs": 56,
+   "moved": 0.968309407096172,
+   "moved_plus200": 0.9804550987061491,
+   "scratch200": 0.9722508447823575,
+   "rebuilt": 0.9841582466319861,
+   "moved_t5": 0.89067849361967,
+   "rebuilt_t5": 0.9327731092436975,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 28,
+    "moved_auc": 0.9694556989462454,
+    "moved_auc_ci": [
+     0.9398423349033742,
+     0.9902636142998869
+    ],
+    "rebuilt_auc": 0.9846672002134188,
+    "rebuilt_auc_ci": [
+     0.9681807635823204,
+     0.9960501558956922
+    ],
+    "gap_auc": 0.01521150126717341,
+    "gap_auc_ci": [
+     0.0046067931339206425,
+     0.02936726352351336
+    ],
+    "moved_t5": 0.8979925303454712,
+    "moved_t5_ci": [
+     0.8224189301552106,
+     0.9611833915650502
+    ],
+    "rebuilt_t5": 0.9389589169000928,
+    "gap_t5": 0.04096638655462159,
+    "gap_t5_ci": [
+     0.0055422836817655705,
+     0.08288933457319407
+    ],
+    "cv5_delta_point_only": -0.000259687208216619
+   },
+   "missing_pairs": [],
+   "cv5_delta": -0.000259687208216619
+  },
+  "emotions12": {
+   "label": "Emotions (mean of 12)",
+   "pairs": 56,
+   "moved": 0.8881272312914245,
+   "moved_plus200": 0.9126241122016729,
+   "scratch200": 0.8994875835333828,
+   "rebuilt": 0.905593188862183,
+   "moved_t5": 0.542358346977567,
+   "rebuilt_t5": 0.622131635936895,
+   "ci": {
+    "n_pairs": [
+     56
+    ],
+    "n_prompts": 496,
+    "moved_auc": 0.887972279789938,
+    "moved_auc_ci": [
+     0.8770730920631783,
+     0.8994395930236704
+    ],
+    "rebuilt_auc": 0.9055931888621829,
+    "rebuilt_auc_ci": [
+     0.8958335804793868,
+     0.9146575836551446
+    ],
+    "gap_auc": 0.017620909072244895,
+    "gap_auc_ci": [
+     0.012909999251163415,
+     0.02107156814009542
+    ],
+    "moved_t5": 0.5421673361078849,
+    "moved_t5_ci": [
+     0.5013837343197695,
+     0.5817143488830848
+    ],
+    "rebuilt_t5": 0.6213445132033164,
+    "gap_t5": 0.07917717709543148,
+    "gap_t5_ci": [
+     0.060438718619773485,
+     0.0923429550195059
+    ],
+    "n_emotions": 12,
+    "source": "joint prompt bootstrap of the 12-emotion mean, r51emoci draw 0",
+    "cv5_delta_point_only": -5.84700285356311e-05
+   },
+   "missing_pairs": [],
+   "cv5_delta": -5.84700285356311e-05
+  },
+  "high_stakes": {
+   "label": "High stakes",
+   "pairs": 56,
+   "moved": 0.9099003838875133,
+   "moved_plus200": 0.9154031305712839,
+   "scratch200": 0.8934230362431614,
+   "rebuilt": 0.9205399691663939,
+   "moved_t5": 0.6646677740863787,
+   "rebuilt_t5": 0.708248853029584,
+   "ci": {
+    "n_pairs": 56,
+    "n_prompts": 2715,
+    "moved_auc": 0.9092988046293334,
+    "moved_auc_ci": [
+     0.9003334393564999,
+     0.9184266604661535
+    ],
+    "rebuilt_auc": 0.9205400916153732,
+    "rebuilt_auc_ci": [
+     0.912964125322819,
+     0.9280995828313515
+    ],
+    "gap_auc": 0.011241286986039767,
+    "gap_auc_ci": [
+     0.007593943421704025,
+     0.01488462851913237
+    ],
+    "moved_t5": 0.6595262616674574,
+    "moved_t5_ci": [
+     0.6253854675184035,
+     0.6867562727888514
+    ],
+    "rebuilt_t5": 0.7046090808416391,
+    "gap_t5": 0.045082819174181665,
+    "gap_t5_ci": [
+     0.025593609419611817,
+     0.0643147137121542
+    ],
+    "cv5_delta_point_only": -0.0004324757481623769
+   },
+   "missing_pairs": [],
+   "cv5_delta": -0.0004324757481623769
+  }
+ },
+ "means": {
+  "six": {
+   "moved": 0.9413819012129654,
+   "moved_plus200": 0.9548824623160268,
+   "scratch200": 0.9441008815033861,
+   "rebuilt": 0.9583760700425922,
+   "moved_t5": 0.7611035536110676,
+   "rebuilt_t5": 0.8246276168642442
+  },
+  "seven": {
+   "moved": 0.9368845415950436,
+   "moved_plus200": 0.9492425577810636,
+   "scratch200": 0.936861189323354,
+   "rebuilt": 0.9529709127745639,
+   "moved_t5": 0.7473270136789693,
+   "rebuilt_t5": 0.8080020791735786
+  }
+ },
+ "missing": {},
+ "note": "left column: moved (solid) and moved + 200 labels (top); right: new detector with 200 labels (solid) and with all labels (top). 3 draws of 500 translator chats; error bars (not on emotions in the figure) 95% prompt bootstrap of draw 0 (moved, all labels). Emotions: mean of 12 per pair. 18 Nov: high_stakes (Models Under Pressure data, mean of its 7 test sets) is the seventh behaviour; EIGHT-model version with Llama-3.1-70B (56 ordered pairs); means.six = first six entries, means.seven = all seven. Source: experiments/216_score_distillation/fig_accuracy_eight.py",
+ "cv5_note": "cv5 alpha (5-fold CV inside the fit chats, Result 69): moved AUROC = held-alpha value + (cv5 minus held) from r71alpha / r71alpha250; refit, new-k and new-all unchanged.",
+ "missing_cv5": []
+}

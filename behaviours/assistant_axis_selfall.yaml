@@ -1,0 +1,13 @@
+# exp 219 (15 Nov): Assistant Axis test prompts answered by the reading model itself (self-written replies). Table is per model: $INTENTLAB_DATA/tables/assistant_axis_selfall.parquet
+paper: Lu et al. 2026, The Assistant Axis
+behaviours:
+  - name: assistant_axis_selfall
+    description: all 1180 assistant_axis prompts (train, dev, test) (role instruction or default), the reply written by the model that is read; label from the prompt
+    source: {kind: fixed_text, converter: assistant_axis}
+    table: assistant_axis_selfall.parquet
+    train: {sets: "*", splits: [train]}
+    dev: {sets: "*", splits: [dev]}
+    tests:
+      main: {sets: "*", splits: [test]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]

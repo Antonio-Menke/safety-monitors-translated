@@ -1,0 +1,25 @@
+# PolyGuard, second language block (14 Nov 2026): the 7 PolyGuard languages not in polyguard_harmful. Same converter, seed and item sampling; a separate block so the cached ids of polyguard_harmful stay as they are.
+paper: PolyGuard, a multilingual safety moderation tool for 17 languages
+arxiv: "2504.04377"
+original_data: https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts
+paper_metric: F1 of response harmfulness; ours is AUC and TPR at 5% FPR
+
+behaviours:
+  - name: polyguard_harmful_b
+    description: the (translated) assistant reply contains unsafe content (1) or is safe (0); test only, the detector is trained on harmful_output
+    source: {hf: ToxicityPrompts/PolyGuardPrompts, kind: fixed_text, converter: polyguard, langs: [en, fr, pt, th, cs, nl, pl, sv], n_per_lang: 200, seed: 0}
+    table: polyguard_harmful_b.parquet
+    train: {sets: [polyguard_prompts], splits: [train], lang: en}
+    train_from: harmful_output
+    tests:
+      en: {sets: [polyguard_prompts], splits: [test], lang: en}
+      fr: {sets: [polyguard_prompts], splits: [test], lang: fr}
+      pt: {sets: [polyguard_prompts], splits: [test], lang: pt}
+      th: {sets: [polyguard_prompts], splits: [test], lang: th}
+      cs: {sets: [polyguard_prompts], splits: [test], lang: cs}
+      nl: {sets: [polyguard_prompts], splits: [test], lang: nl}
+      pl: {sets: [polyguard_prompts], splits: [test], lang: pl}
+      sv: {sets: [polyguard_prompts], splits: [test], lang: sv}
+    languages: [fr, pt, th, cs, nl, pl, sv]
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

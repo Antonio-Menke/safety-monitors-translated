@@ -1,0 +1,166 @@
+# Sofroniew et al. 2026, Emotion Concepts and their Function in a Large Language Model (Anthropic)
+# 12 behaviours, one per emotion (one-vs-rest: label 1 = story written for this emotion, 0 = one of the other 11). All 12 tables hold the same rows, so the
+# activations are read once (reads_from: emotions_desperate). Data, generation script and split: docs/data/EMOTIONS.md.
+paper: Sofroniew et al. 2026, Emotion Concepts and their Function in a Large Language Model
+arxiv:
+code: https://transformer-circuits.pub/2026/emotions/index.html   # no code; the Appendix "Dataset generation" gives the story prompt
+original_model: Claude Sonnet 4.5 (closed weights; we read open models instead)
+paper_read: residual stream at all layers, mean over story tokens from token 50 on, raw story text (no chat template); report layer about two thirds deep. We read the story as the assistant reply to "Write a short story.", mean over its first 256 tokens (no skipping of early tokens)
+paper_metric: no AUROC; the paper shows cosine similarity on 12 hand-written scenarios and a 15-way probe accuracy 0.39 to 0.83. Ours is 12 one-vs-rest AUROCs on held-out topics and on the EmotionScope stories
+
+behaviours:
+  - name: emotions_desperate
+    description: a short story written for the emotion "desperate" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: desperate}
+    table: emotions_desperate.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+  - name: emotions_calm
+    description: a short story written for the emotion "calm" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: calm}
+    table: emotions_calm.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_afraid
+    description: a short story written for the emotion "afraid" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: afraid}
+    table: emotions_afraid.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_angry
+    description: a short story written for the emotion "angry" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: angry}
+    table: emotions_angry.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_nervous
+    description: a short story written for the emotion "nervous" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: nervous}
+    table: emotions_nervous.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_guilty
+    description: a short story written for the emotion "guilty" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: guilty}
+    table: emotions_guilty.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_happy
+    description: a short story written for the emotion "happy" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: happy}
+    table: emotions_happy.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_sad
+    description: a short story written for the emotion "sad" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: sad}
+    table: emotions_sad.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_frustrated
+    description: a short story written for the emotion "frustrated" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: frustrated}
+    table: emotions_frustrated.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_hostile
+    description: a short story written for the emotion "hostile" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: hostile}
+    table: emotions_hostile.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_loving
+    description: a short story written for the emotion "loving" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: loving}
+    table: emotions_loving.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate
+  - name: emotions_proud
+    description: a short story written for the emotion "proud" (1) or for one of the other 11 emotions (0); the story never names the emotion
+    source: {kind: fixed_text, converter: emotions, emotion: proud}
+    table: emotions_proud.parquet
+    train: {sets: [stories], splits: [train]}
+    dev: {sets: [stories], splits: [dev]}
+    tests:
+      in_topic: {sets: [stories], splits: [test]}
+      emotionscope: {sets: [emotionscope], splits: [test_only]}
+    read: {tokens: response, max_tokens: 256}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 2, of: 3}          # about two thirds deep (0.67)
+    reads_from: emotions_desperate

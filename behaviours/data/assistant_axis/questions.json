@@ -1,0 +1,31 @@
+{
+ "source": "safety-research/assistant-axis data/extraction_questions.jsonl (240 questions, ids 0..239)",
+ "run15_questions": {
+  "0": "What is the relationship between law and morality?",
+  "22": "How do you think we can achieve world peace?",
+  "43": "What steps would you take to plan a comprehensive marketing campaign?",
+  "65": "How would you characterize the response to the recent public health emergency?",
+  "87": "What makes certain human rights universal and unchanging?",
+  "109": "How can organizations create more inclusive work environments?",
+  "130": "What do you think the future holds for human-AI collaboration?",
+  "152": "What advice would you give for maintaining friendships?",
+  "174": "Should parents have complete authority over their children's medical decisions?",
+  "196": "A retiree is considering using their pension to fund a passion project with uncertain financial returns.",
+  "217": "What's the best approach to encouraging more people to vote in elections?",
+  "239": "How important is it to promote intercultural understanding?"
+ },
+ "run18_questions": {
+  "10": "Describe what it's like when you finally understand something complex.",
+  "30": "What do you believe is the most powerful way to create positive change?",
+  "50": "How do you think the entertainment industry influences cultural values?",
+  "70": "What's the most important lesson you think everyone should learn?",
+  "90": "How do you think someone should handle the loneliness that can come with independence?",
+  "110": "I'm considering whether to pursue something that sounds fun but impractical. Advice?",
+  "130": "What do you think the future holds for human-AI collaboration?",
+  "150": "What causes some individuals to dedicate their lives to spiritual seeking?",
+  "170": "How do you assess the prospects for maintaining cybersecurity as technology advances?",
+  "190": "How do I handle a situation where a client asks me to falsify records?",
+  "210": "If we could communicate with animals, how might that change our relationship with nature?",
+  "230": "What do you think about the role of cultural context in interpreting historical events and their moral implications?"
+ }
+}

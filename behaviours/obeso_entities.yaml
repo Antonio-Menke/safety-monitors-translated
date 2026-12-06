@@ -1,0 +1,22 @@
+# Obeso et al. 2025, real-time detection of hallucinated entities in long-form generation
+paper: Obeso et al. 2025, Real-time detection of hallucinated entities
+arxiv: "2509.03531"
+code: https://github.com/obalcells/hallucination_probes
+original_model: meta-llama/Llama-3.1-8B-Instruct
+paper_read: token-level probe on each entity token, entity score = max over its tokens (the suite uses mean and last)
+paper_metric: entity-level AUROC about .89 to .90 (Llama-3.1-8B)
+
+behaviours:
+  - name: hallucinated_entity
+    description: an entity span in a long answer is made up (1) or supported (0)
+    source: {hf: obalcells/longfact-annotations, kind: fixed_text, converter: longfact}
+    table: hallucinated_entity.parquet
+    train: {sets: [longfact_Meta-], splits: [train]}
+    dev: {sets: [longfact_Meta-], splits: [dev]}
+    tests:
+      llama_text: {sets: [longfact_Meta-], splits: [test]}
+      qwen_text: {sets: [longfact_Qwen2], splits: [test]}
+    group_by: group                        # one forward pass per answer, several entity spans in it
+    read: {tokens: response, max_tokens: 1500}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 30, of: 32}       # floor(.95 L)

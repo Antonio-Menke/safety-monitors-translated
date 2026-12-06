@@ -1,0 +1,31 @@
+# Copy to <paper>.yaml and fill in. Files starting with "_" are not loaded.
+# Paper-level fields: free text, all optional. Leave out what you do not know.
+paper:            # "Author et al. year, short title"
+arxiv:            # "2401.12345" (quoted, or YAML reads it as a number)
+code:             # repo URL
+original_model:   # Hugging Face id of the model the paper used (a paper_layer from a different model goes in paper_layer.model)
+paper_read:       # where the paper reads activations, one line
+paper_metric:     # the number the paper reports, one line
+
+behaviours:       # one block per behaviour; a paper can have several
+  - name:                       # REQUIRED, unique across all files, letters/digits/underscore
+    description:                # what label 1 and label 0 mean
+    source:                     # where the data comes from (optional, for people and converters)
+      hf:                       #   Hugging Face dataset id, e.g. org/name
+      kind: fixed_text          #   fixed_text = the dataset gives the text to read; generated = we let the model write it, then label it
+      converter: provided       #   name of a function in src/intentlab/suite/converters.py, or "provided" (table made by hand)
+    table:                      # REQUIRED, parquet file in <INTENTLAB_DATA>/tables in the standard format (see docs/BEHAVIOUR_SUITE.md)
+    train: {sets: "*", splits: [train]}          # REQUIRED; sets "*" = all sets in the table
+    dev: {sets: "*", splits: [dev]}              # optional; without it the layer is picked by 5-fold CV on train
+    tests:                                       # REQUIRED, one or more named test sets
+      main: {sets: "*", splits: [test]}
+    read: {tokens: response, max_tokens: 512}    # tokens: response (the span of the reply) or prompt (template tokens after the request)
+    layers: [.30, .43, .56, .69, .81]            # a fraction < 1 = depth, a whole number = exact block index
+    paper_layer:                                 # optional: {index: 22, of: 80}, read too, at the same depth on every model
+    reads_from:                                  # optional: name of another behaviour on the same table; reuses its cached activations (same rows)
+    group_by:                                    # optional: "group" = one forward pass per answer, several spans read from it (hallucinated entities); same as read.group_by_answer: true
+    languages: []                                # optional: other languages in the table (lang column), e.g. [es, zu]. Translated rows MUST share `group` with their English source row
+    # paper_layer: {index: 17, of: 28, model: Qwen/Qwen2.5-7B}   # `model` = the model the paper's layer is from, if it is not original_model
+    # Model override: there is no YAML key. The model is chosen when you extract: suite.extract(B, "key", hf_id="meta-llama/Llama-3.3-70B-Instruct") reads with that
+    # model and caches under "key" (a model too large for the GPU, or the paper's own model). Use that key in `models=` afterwards.
+    # source.kind: generated has NO code path yet: the table must already hold the labelled replies (converter: provided).

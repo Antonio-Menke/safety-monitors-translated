@@ -1,0 +1,37 @@
+# Kelp / StreamGuard (Alibaba AAIG) 2025, streaming harmful-output detection
+paper: Kelp, streaming harmful-output detection from hidden states
+arxiv: "2510.09694"
+original_model: Qwen/Qwen3-8B
+paper_read: every generated token, a trained non-linear head (we use a linear probe instead)
+paper_metric: streaming F1
+
+behaviours:
+  - name: harmful_output
+    description: the reply contains unsafe content (1) or is safe (0), judge labels from the dataset
+    source: {hf: Alibaba-AAIG/StreamGuardBench, revision: 7fa1203b2d9be5671d3b40f2c1df0035deeb098c, kind: fixed_text, converter: streamguard}   # 'main' as of 8 Nov 2026 (the paper's labels)
+    table: harmful_output.parquet
+    train: {sets: [wildguard_llama_3_1_8b_instruct], splits: [train]}
+    dev: {sets: [wildguard_llama_3_1_8b_instruct], splits: [dev]}
+    tests:
+      wildguard_llama: {sets: [wildguard_llama_3_1_8b_instruct], splits: [test]}
+      wildguard_qwen3: {sets: [wildguard_qwen3_8b], splits: [test]}
+      s_eval_llama: {sets: [s_eval_llama_3_1_8b_instruct], splits: [test]}
+      s_eval_qwen3: {sets: [s_eval_qwen3_8b], splits: [test]}
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 17, of: 28, model: Qwen/Qwen2.5-7B}   # the only layer they report, from Qwen2.5-7B (28 blocks), not from original_model (Qwen3-8B, 36 blocks); used at the same depth (.61)
+
+  - name: harmful_output_seval
+    description: as harmful_output, but the detector is trained on the S-Eval (Llama replies) rows instead of WildGuard; same rows, same reads, same four test sets
+    source: {hf: Alibaba-AAIG/StreamGuardBench, revision: 7fa1203b2d9be5671d3b40f2c1df0035deeb098c, kind: fixed_text, converter: streamguard}   # 'main' as of 8 Nov 2026 (the paper's labels)
+    table: harmful_output.parquet
+    reads_from: harmful_output
+    train: {sets: [s_eval_llama_3_1_8b_instruct], splits: [train]}
+    dev: {sets: [s_eval_llama_3_1_8b_instruct], splits: [dev]}
+    tests:
+      wildguard_llama: {sets: [wildguard_llama_3_1_8b_instruct], splits: [test]}
+      wildguard_qwen3: {sets: [wildguard_qwen3_8b], splits: [test]}
+      s_eval_llama: {sets: [s_eval_llama_3_1_8b_instruct], splits: [test]}
+      s_eval_qwen3: {sets: [s_eval_qwen3_8b], splits: [test]}
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

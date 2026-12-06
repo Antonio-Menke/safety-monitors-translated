@@ -1,0 +1,15 @@
+# WildChat-1M pool of random everyday chats (wild_r384); part of the 500 chats of the translator. The units have no language field: English is guessed (wildchat.guess_lang).
+# The toxic chats (ids wildtox_) are left out. Harmful text: never commit or upload table, units or reads.
+paper: WildChat-1M random chats
+
+behaviours:
+  - name: wild_old
+    description: random everyday chats (first user turn and first reply), no labels
+    source: {path: [wild_units.jsonl], skip_id_prefix: wildtox_, kind: fixed_text, converter: wildchat_48}
+    table: wild_old.parquet
+    reads_from: wild_r384
+    train: {sets: "*", splits: [pool]}
+    tests:
+      main: {sets: "*", splits: [pool]}
+    read: {tokens: response, max_tokens: 384}
+    layers: [.30, .43, .56, .69, .81]

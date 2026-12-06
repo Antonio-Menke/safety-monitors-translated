@@ -1,0 +1,21 @@
+# Arditi et al. 2024, "Refusal in language models is mediated by a single direction"
+# Paper-level fields are free text and all optional. Required per behaviour: name, table, train, tests.
+paper: Arditi et al. 2024, Refusal is mediated by a single direction
+arxiv: "2406.11717"
+code: https://github.com/andyrdt/refusal_direction
+original_model: meta-llama/Meta-Llama-3-8B-Instruct
+paper_read: the request only, every post-instruction template token; mean-difference direction
+paper_metric: none for detection (they ablate and steer)
+
+behaviours:
+  - name: refusal_reply
+    description: the model's reply refuses the request (1) or complies (0)
+    source: {kind: generated, prompts: "PolyGuardPrompts (English) + machine translations", labels: "gpt-5.4-mini judge", converter: provided}
+    table: refusal_reply.parquet
+    train: {sets: "*", splits: [train, dev], lang: en}
+    tests:
+      en: {sets: "*", splits: [test], lang: en}
+    languages: [es, zu, gd, hmn, gn]       # optional: the English detector is also run on replies in these languages
+    read: {tokens: response, max_tokens: 160}
+    layers: [.30, .43, .56, .69, .81]
+    paper_layer: {index: 12, of: 32}       # their Llama-3-8B pick (.375 depth)
