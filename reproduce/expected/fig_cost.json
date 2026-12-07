@@ -27,8 +27,8 @@
   {
    "row": "moved (ours), refit on 200 labels each",
    "translator_tokens": 331000.0,
-   "label_tokens": 402571.4285714286,
-   "total": 733571.4285714286,
+   "label_tokens": 805142.8571428572,
+   "total": 1136142.8571428573,
    "mean_auroc_six": 0.9492425577810636
   }
  ]

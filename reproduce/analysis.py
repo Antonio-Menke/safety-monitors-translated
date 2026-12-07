@@ -232,7 +232,7 @@ def cost(S, acc=None):
     out["figure"] = [dict(row="retrained, all labels", translator=0, labels=NB * all_lab, auroc=acc["mean"]["rebuilt"]),
                      dict(row="retrained, 200 labels each", translator=0, labels=NB * 200 * per_text, auroc=acc["mean"]["scratch200"]),
                      dict(row="moved, no labels", translator=chats, labels=0, auroc=acc["mean"]["moved"]),
-                     dict(row="moved, refit on 200 labels each", translator=chats, labels=NB * 200 * per_text, auroc=acc["mean"]["moved_plus200"])]
+                     dict(row="moved, refit on 200 labels each", translator=chats, labels=2 * NB * 200 * per_text, auroc=acc["mean"]["moved_plus200"])]   # the 200 texts are also read by the old model (they join the translator fit again), so they are counted twice
     return out
 
 
@@ -497,7 +497,7 @@ def plot_cost(rows):
         tot = (r["translator"] + r["labels"]) / 1e6; auc = "n/a" if r["auroc"] is None else f"{r['auroc']:.3f}"
         ax.text(tot + .05, y, f"{tot:.2f}M tokens, AUROC {auc}", va="center", fontsize=7)
     ax.set_yticks(range(len(rows))); ax.set_yticklabels([r["row"] for r in rows][::-1]); ax.set_xlim(0, 3.2); ax.set_xlabel("tokens read, millions (ten behaviours)")
-    ax.legend(handles=[Patch(fc=GREEN, ec=FG, lw=.3, label="chats, both models"), Patch(fc="white", ec=FG, hatch="////", label="labelled texts, new model")], frameon=False, fontsize=7, loc="lower right")
+    ax.legend(handles=[Patch(fc=GREEN, ec=FG, lw=.3, label="chats, both models"), Patch(fc="white", ec=FG, hatch="////", label="labelled texts (refit: both models)")], frameon=False, fontsize=7, loc="lower right")
     return fig
 
 
