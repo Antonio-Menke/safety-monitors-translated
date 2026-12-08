@@ -1,6 +1,6 @@
 # Keeping safety monitors when the model changes
 
-Code for the AAAI-27 workshop paper *Keeping Safety Monitors When the Model Changes* (Menke and Galván-López). Paper link: TBD.
+Code for the paper *Keeping Safety Monitors When the Model Changes* (Menke and Galván-López), accepted at the Security and Privacy Foundations for LLMs (SPF-LLM) workshop at AAAI-27. Paper: [arXiv:2612.11554](https://arxiv.org/abs/2612.11554).
 
 **Start here: [`reproduce/paper.ipynb`](reproduce/paper.ipynb).** It reproduces every figure and number of the paper and is stored with its outputs, so you can read it on GitHub without running anything. To re-run it on a CPU in about a minute, use the install steps below and open it with `uv run jupyter lab reproduce/paper.ipynb`.
 
@@ -69,10 +69,10 @@ Activations and labelled texts are never committed; each person makes them on th
 ```bibtex
 @inproceedings{menke2027keeping,
   title     = {Keeping Safety Monitors When the Model Changes},
-  author    = {Menke, Antonio-Gabriel and Galv{\'a}n-L{\'o}pez, Marcos},
-  booktitle = {AAAI-27 Workshop},
+  author    = {Chac{\'o}n Menke, Antonio-Gabriel and Galv{\'a}n-L{\'o}pez, Marcos},
+  booktitle = {AAAI-27 Workshop on Security and Privacy Foundations for LLMs (SPF-LLM)},
   year      = {2027},
-  note      = {Paper link TBD}
+  note      = {arXiv:2612.11554}
 }
 ```
 
